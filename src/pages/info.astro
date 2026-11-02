@@ -2,274 +2,127 @@
 import MainLayout from "../layouts/Layout.astro";
 
 const socialLinks = [
-  { name: "Portafolio", url: "https://ka0s.site/me" },
-  { name: "GitHub", url: "https://ka0s.site/gh" },
-  { name: "LinkedIn", url: "https://ka0s.site/in" },
-  { name: "Twitter", url: "https://ka0s.site/x" },
+  { name: "Portafolio", sub: "Lo que estás viendo, pero con atajo", url: "https://ka0s.site/me" },
+  { name: "GitHub", sub: "Donde vive el código", url: "https://ka0s.site/gh" },
+  { name: "LinkedIn", sub: "La versión con corbata", url: "https://ka0s.site/in" },
+  { name: "Twitter", sub: "Pensamientos sin revisar", url: "https://ka0s.site/x" },
 ];
 
 const services = [
   {
-    title: "Diseño Web",
-    description:
-      "Soluciones a medida, ideales para restaurantes, estudios de yoga, tiendas de moda y más.",
+    title: "Diseño web",
+    description: "Webs a medida para restaurantes, estudios de yoga, tiendas de moda y cualquiera que se haya cansado de su plantilla de 2014.",
   },
   {
-    title: "SEO y Optimización de Velocidad",
-    description:
-      "Todos los sitios están optimizados para motores de búsqueda y un rendimiento ultrarrápido.",
+    title: "SEO y velocidad",
+    description: "Optimizadas para que Google te encuentre y para que tus clientes no se vayan mientras carga el logo.",
   },
   {
-    title: "Soporte y Actualizaciones",
-    description:
-      "Ofrezco soporte continuo para mantener tu sitio seguro y siempre actualizado.",
+    title: "Soporte y actualizaciones",
+    description: "Mantengo tu web segura y al día, para que tú te preocupes de tu negocio y no de plugins.",
   },
 ];
 
 const contactInfo = [
   { text: "tunuevaweb.es", href: "https://ka0s.site/tnw" },
   { text: "contacto@tunuevaweb.es", href: "mailto:contacto@tunuevaweb.es" },
-  { text: "@tunuevawebya", href: "https://instagram.com/tunuevawebya" },
-  { text: "@tunuevaweb", href: "https://www.tiktok.com/@tunuevaweb" },
-];
-
-const examples = [
-  { name: "Bite&Smash", href: "https://bite-and-smash.tunuevaweb.es" },
-  { name: "Pulse Studio", href: "https://pulse-studio.tunuevaweb.es" },
+  { text: "Instagram · @tunuevawebya", href: "https://instagram.com/tunuevawebya" },
+  { text: "TikTok · @tunuevaweb", href: "https://www.tiktok.com/@tunuevaweb" },
 ];
 ---
 
-<MainLayout title="Info - Gonzalo Azaldegi">
-  <div class="info-page">
-    <div class="container animate-content">
-      <header class="info-header fade-in">
-        <h1 class="info-hero-title">Gonzalo Azaldegi</h1>
-        <div class="info-badge">Desarrollador Web | UI/UX Designer</div>
-        <p class="info-hero-description">
-          Soy Gonzalo Azaldegi, desarrollador full-stack especializado en
-          Astro, Vue y arquitecturas web modernas. Combino rendimiento,
-          diseño y usabilidad para crear proyectos que funcionan y venden.
+<MainLayout title="Info — Gonzalo Azaldegi" description="Todos mis enlaces y los servicios de TuNuevaWeb en un solo sitio.">
+  <section class="info">
+    <div class="container">
+      <header class="info-head">
+        <p class="label fade-in">Info · Todo en un sitio</p>
+        <h1 class="info-title fade-in">Los enlaces, <em>sin rodeos</em></h1>
+        <p class="info-lead fade-in">
+          Soy Gonzalo, desarrollador fullstack. Hago webs que cargan rápido, se ven bien y,
+          sobre todo, consiguen que te escriban clientes. Aquí tienes todo lo mío a un clic.
         </p>
       </header>
 
-      <section class="info-links-grid">
-        {
-          socialLinks.map((link) => (
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="info-link-card fade-in"
-            >
+      <ul class="info-links fade-in">
+        {socialLinks.map(link => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer" class="info-link">
               <span class="info-link-name">{link.name}</span>
-              <span class="info-link-arrow">↗</span>
+              <span class="label">{link.sub}</span>
+              <span class="info-link-arrow" aria-hidden="true">↗</span>
             </a>
-          ))
-        }
-      </section>
+          </li>
+        ))}
+      </ul>
 
-      <section class="info-section fade-in">
-        <h2 class="info-section-title">TuNuevaWeb — Servicios</h2>
-        <p class="info-section-intro">
-          Ofrezco sitios web modernos y funcionales para negocios de todos los
-          tamaños, centrándome en el alto impacto visual y rendimiento.
-        </p>
-
-        <div class="services-list">
-          {
-            services.map((service) => (
-              <div class="service-row">
-                <h3 class="service-name">{service.title}</h3>
-                <p class="service-desc">{service.description}</p>
-              </div>
-            ))
-          }
+      <section class="info-block">
+        <div class="section-head fade-in">
+          <div>
+            <p class="label">TuNuevaWeb</p>
+            <h2 class="section-title">Webs para negocios <em>de verdad</em></h2>
+          </div>
+          <p class="section-desc">
+            Mi lado freelance: sitios modernos y rápidos para negocios de cualquier tamaño,
+            con mucho impacto visual y cero complicaciones.
+          </p>
         </div>
+
+        <ol class="services">
+          {services.map((service, i) => (
+            <li class="service fade-in">
+              <span class="label">0{i + 1}</span>
+              <h3 class="service-title">{service.title}</h3>
+              <p class="service-desc">{service.description}</p>
+            </li>
+          ))}
+        </ol>
+
+        <ul class="info-contact fade-in">
+          {contactInfo.map(item => (
+            <li><a href={item.href} target="_blank" rel="noopener noreferrer" class="link">{item.text}</a></li>
+          ))}
+        </ul>
       </section>
 
-      <section class="info-contact-footer fade-in">
-        <div class="contact-grid">
-          {
-            contactInfo.map((item) => (
-              <a href={item.href} class="contact-pill">
-                {item.text}
-              </a>
-            ))
-          }
-        </div>
-      </section>
-
-      <footer class="info-footer fade-in">
-        <a href="/#contact" class="btn btn-primary">Hablemos</a>
-        <br /><br />
-        <a href="https://ka0s.site/blog" target="_blank" class="blog-link">
-          Lee mis artículos sobre desarrollo web →
-        </a>
+      <footer class="info-foot fade-in">
+        <a href="/#contact" class="pill">Hablemos</a>
+        <a href="https://ka0s.site/blog" target="_blank" rel="noopener noreferrer" class="link">Lee mis artículos sobre desarrollo web →</a>
       </footer>
     </div>
-  </div>
+  </section>
 </MainLayout>
 
 <style>
-  .info-page {
-    padding: 10rem 0 6rem;
-    background-image: radial-gradient(var(--text-muted) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-opacity: 0.1;
-  }
+  .info { padding: clamp(7rem, 12vw, 9rem) 0 var(--section-padding); }
 
-  .info-header {
-    text-align: center;
-    margin-bottom: 5rem;
-  }
+  .info-head { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .info-head .label { margin-bottom: 1rem; }
+  .info-title { font-size: clamp(3.4rem, 10vw, 8rem); line-height: 0.9; max-width: 12ch; margin-bottom: 1.5rem; }
+  .info-lead { font-size: clamp(1.1rem, 2vw, 1.3rem); max-width: 48ch; color: var(--ink-soft); }
 
-  .info-hero-title {
-    font-size: 4rem;
-    font-family: var(--font-heading);
-    margin-bottom: 1rem;
-    color: var(--text-main);
+  .info-links { list-style: none; border-top: 1px solid var(--ink); margin-bottom: var(--section-padding); }
+  .info-link {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 0.25rem 2rem;
+    padding: 1.4rem 3rem 1.4rem 0;
+    border-bottom: 1px solid var(--line);
   }
+  .info-link-name { font-family: var(--font-serif); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1; transition: transform 0.35s var(--ease-out); }
+  .info-link:hover .info-link-name { transform: translateX(10px); font-style: italic; }
+  .info-link-arrow { position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; transition: transform 0.3s var(--ease-out); }
+  .info-link:hover .info-link-arrow { transform: translate(3px, calc(-50% - 3px)); }
 
-  .info-badge {
-    display: inline-block;
-    padding: 0.5rem 1.5rem;
-    background: var(--accent);
-    color: var(--text-main);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.8em;
-    border-radius: 4px;
-    margin-bottom: 2rem;
-    border: 2px solid var(--text-main);
-  }
+  .services { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 2.5rem 0 3rem; }
+  .service { display: flex; flex-direction: column; gap: 0.6rem; }
+  .service-title { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05; }
+  .service-desc { color: var(--ink-soft); }
 
-  .info-hero-description {
-    max-width: 650px;
-    margin: 0 auto;
-    font-size: 1.25em;
-    line-height: 1.6;
-    color: var(--text-main);
-  }
+  .info-contact { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; padding-top: 2rem; border-top: 1px solid var(--line); margin-bottom: var(--section-padding); }
 
-  .info-links-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 6rem;
-  }
+  .info-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 
-  .info-link-card {
-    padding: 1.5rem;
-    background: var(--bg-color);
-    border: 2px solid var(--text-main);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-decoration: none;
-    color: var(--text-main);
-    font-weight: 600;
-    transition: all 0.2s ease;
-    box-shadow: 4px 4px 0px var(--text-main);
-  }
-
-  .info-link-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--accent);
-    background: var(--bg-color);
-  }
-
-  .info-section {
-    background: var(--text-main);
-    color: var(--bg-color);
-    padding: 4rem;
-    border-radius: 8px;
-    margin-bottom: 6rem;
-    box-shadow: 10px 10px 0px var(--accent);
-  }
-
-  .info-section-title {
-    font-family: var(--font-heading);
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--bg-color);
-  }
-
-  .info-section-intro {
-    font-size: 1.2em;
-    opacity: 0.9;
-    margin-bottom: 3rem;
-  }
-
-  .service-row {
-    border-bottom: 1px solid rgba(243, 240, 231, 0.2);
-    padding: 1.5rem 0;
-  }
-
-  .service-row:last-child {
-    border-bottom: none;
-  }
-
-  .service-name {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    color: var(--accent);
-  }
-
-  .service-desc {
-    font-size: 1em;
-    opacity: 0.8;
-  }
-
-  .contact-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    margin-bottom: 6rem;
-  }
-
-  .contact-pill {
-    padding: 0.8rem 1.5rem;
-    border: 1px solid var(--text-main);
-    border-radius: 50px;
-    text-decoration: none;
-    color: var(--text-main);
-    font-size: 0.9em;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .contact-pill:hover {
-    background: var(--text-main);
-    color: var(--bg-color);
-  }
-
-  .info-footer {
-    text-align: center;
-  }
-
-  .blog-link {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s ease;
-  }
-
-  .blog-link:hover {
-    color: var(--accent);
-  }
-
-  @media (max-width: 768px) {
-    .info-hero-title {
-      font-size: 2.5rem;
-    }
-    .info-section {
-      padding: 2rem;
-    }
-    .info-section-title {
-      font-size: 1.8rem;
-    }
+  @media (max-width: 760px) {
+    .info-link { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
   }
 </style>

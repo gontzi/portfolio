@@ -1,170 +1,211 @@
 {
   "personal": {
     "name": "Gonzalo Azaldegi",
+    "nickname": "Gontzi",
     "title": "Desarrollador Fullstack",
-    "location": "Getxo, Bilbao",
-    "tagline": "Java y Spring Boot en el backend, React y JavaScript en el front. Patrones de diseño, arquitectura limpia y obsesión por el código que escala.",
+    "location": "Getxo, Bizkaia",
+    "tagline": "Java y Spring Boot cuando toca ponerse la corbata. React, Godot y three.js cuando nadie mira. Fullstack desde Getxo, con Colacao y sin dramas.",
     "email": "gontzidev@gmail.com",
     "social": {
       "linkedin": "https://linkedin.com/in/gontzi",
       "github": "https://github.com/gontzi",
+      "itch": "https://gontzi.itch.io",
       "malt": "https://www.malt.es/profile/gonzaloazaldegi"
     }
   },
   "navigation": [
-    { "label": "Experiencia", "target": "experience" },
-    { "label": "Trabajos", "target": "work" },
-    { "label": "Contacto", "target": "contact" }
+    {
+      "label": "Proyectos",
+      "target": "work"
+    },
+    {
+      "label": "Experiencia",
+      "target": "experience"
+    },
+    {
+      "label": "Contacto",
+      "target": "contact"
+    }
   ],
   "hero": {
-    "availability": "Abierto a oportunidades",
-    "greeting": "Hola, soy",
+    "availability": "Ahora mismo: buscando curro (y retos)",
+    "kicker": "Fullstack · Getxo, Bizkaia",
     "buttons": {
-      "linkedin": "Mi LinkedIn",
-      "experience": "Mi experiencia",
+      "work": "Ver proyectos",
       "contact": "Escríbeme"
-    }
-  },
-  "about": {
-    "title": "Sobre mí",
-    "paragraphs": [
-      "Desarrollador Fullstack con base sólida en Java y Spring Boot, complementado con React y JavaScript en el frontend. Trabajo con arquitecturas limpias, patrones de diseño y orientación a objetos. Me obsesiona que el código sea mantenible, escalable y que no dé problemas a largo plazo.",
-      "Uso herramientas de IA en el día a día para automatizar pruebas, refactorizar código legacy y acelerar entregas sin perder calidad. He trabajado en entornos corporativos con Scrum y me adapto rápido a cualquier stack. Si es Java, mejor todavía."
-    ],
-    "technologies": ["Java", "Spring Boot", "React", "JavaScript", "Astro", "Vue.js", "TailwindCSS", "SQL", "C#", "Git"]
+    },
+    "bubble": "Kaixo! Soy Gonzalo."
   },
   "work": {
-    "title": "Trabajos",
-    "description": "Cada proyecto tiene su historia. Aquí van algunos de los que más orgulloso me siento.",
+    "eyebrow": "Proyectos",
+    "description": "Tres proyectos personales. Uno se juega, otro sortea cosas y el último te dice qué quieren tus usuarios de verdad. Todos empezaron con un «¿y si…?» a las tantas.",
     "projects": [
       {
-        "title": "Pidemelo.app",
+        "slug": "te-y-tinta",
+        "title": "Té y Tinta",
+        "kind": "Videojuego de ritmo",
         "year": "2026",
-        "description": "SaaS de feedback para startups. Widgets embebibles, Kanban público, suscripciones y cero bullshit.",
-        "technologies": "Next.js, Tailwind CSS, Drizzle ORM, shadcn/ui",
-        "longDescription": "Me lancé a construir Pidemelo.app en solitario: desde la idea hasta tenerlo funcionando en producción. Es un SaaS donde los usuarios dejan feedback sin tener que registrarse, votan ideas y ves el roadmap en tiempo real. Tiene widgets que cualquier empresa puede embeber en su web en un minuto, un panel PWA y un sistema de suscripciones. Todo un proyecto de principio a fin, con usuarios reales usándolo.",
+        "description": "Una librería-café que solo abre cuando llueve. Sellas libros, sirves té y esquivas charcos… todo con un único botón y al compás de la música.",
+        "longDescription": "Té y Tinta es un juego de ritmo de un solo botón ambientado en una librería-café que solo abre las noches de lluvia. Cada tarea del local es una canción: sellas libros al tercer golpe de la gata Tinta, colocas los libros que te lanza un búho según cuántas veces ulule, sirves té siguiendo el tarareo de un fantasma y acompañas a la librera a casa bajo la tormenta. Al final llega el REMIX, que mezcla todo sin avisar. Lo hice en Godot 4 con pixel art y música lo-fi original, y cada patrón tiene su propio sonido, así que se puede jugar con los ojos cerrados. Literalmente.",
         "features": [
-          "Widgets modulares embebibles en cualquier web",
-          "Votación sin registro obligatorio",
-          "Rate limiting anti-spam",
-          "Panel administrable como PWA",
-          "Suscripciones mensuales y Lifetime"
+          "Un solo botón: Espacio, Z, Enter, clic o toque",
+          "Cinco tareas-canción, con REMIX final incluido",
+          "Calibración de latencia y prácticas con metrónomo",
+          "Medallas de bronce, plata y oro (y un sello de lacre para los perfeccionistas)",
+          "Jugable en el navegador y en el móvil"
         ],
-        "metrics": ["SaaS en producción con usuarios reales", "100% construido en solitario"],
-        "liveUrl": "https://pidemelo.app",
-        "githubUrl": "https://github.com/gontzi/pidemelo",
-        "metricUrl": ""
+        "facts": [
+          "La gata se llama Tinta",
+          "Hay un fantasma que tararea",
+          "Se juega con los ojos cerrados"
+        ],
+        "stack": [
+          "Godot 4",
+          "Pixel art",
+          "Música lo-fi",
+          "HTML5"
+        ],
+        "links": [
+          {
+            "label": "Jugar en itch.io",
+            "url": "https://gontzi.itch.io/te-y-tinta"
+          }
+        ]
       },
       {
-        "title": "Preamble",
-        "year": "2025",
-        "description": "Generador de documentación con IA que entiende tu código y escribe READMEs por ti.",
-        "technologies": "React, Supabase, Groq (AI), TailwindCSS",
-        "longDescription": "A los desarrolladores nos da pereza documentar. Lo sé porque soy uno de ellos. Así que construí Preamble: dile tu repo, la IA analiza la estructura, detecta si es una app, librería o CLI, y genera un README completo. Tiene autenticación, historial en la nube y una estética Swiss Brutalist que enamora. Latencia menor a 800ms y una retención de usuarios que me sorprendió hasta a mí.",
+        "slug": "bombo",
+        "title": "Bombo",
+        "kind": "Sala de sorteos en 3D",
+        "year": "2026",
+        "description": "¿Pizza o sushi? ¿Quién friega hoy? Metes las opciones en un bombo de bingo de verdad (bueno, en 3D), le das a la manivela y que decida la suerte.",
+        "longDescription": "Bombo es una sala de bingo de barrio metida en el navegador. Mesa de tapete verde, rótulo luminoso, portabolas y un bombo de alambre que gira de verdad. Tú metes las opciones, giras la manivela y sale una bola con la respuesta. Sirve para decidir qué se cena, quién paga la ronda o a quién le toca bajar la basura, que es lo importante. Lo hice con three.js porque una ruleta plana me parecía poca cosa y porque un bombo que gira de verdad tiene un encanto que ninguna ruleta va a tener.",
         "features": [
-          "IA que entiende la arquitectura del proyecto",
-          "Detección automática de tech stack",
-          "Historial persistente con Supabase",
-          "Diseño Swiss Brutalist sin concesiones",
-          "Markdown listo para publicar"
+          "Sala de bingo en 3D con three.js, luces y ambiente",
+          "Mete tus opciones en el portabolas y sortea lo que quieras",
+          "Guía interactiva de 8 pasos (empieza decidiendo qué se cena)",
+          "Música y sonido de sala activables",
+          "Sin registro: entras, sorteas y te vas"
         ],
-        "metrics": ["Latencia IA: &lt;800ms", "Retención alta", "Experiencia 10/10"],
-        "liveUrl": "https://preamble.pages.dev",
-        "githubUrl": "https://github.com/gontzi/preamble",
-        "metricUrl": ""
+        "facts": [
+          "Decide cenas con autoridad",
+          "Cero discusiones de pareja",
+          "La bola nunca miente"
+        ],
+        "stack": [
+          "three.js",
+          "JavaScript",
+          "Vite",
+          "WebGL"
+        ],
+        "links": [
+          {
+            "label": "Sortear algo",
+            "url": "https://bombo.gontzi.dev"
+          }
+        ]
       },
       {
-        "title": "Hearinit",
-        "year": "2025",
-        "description": "Plataforma que conecta pacientes con audiólogos. Accesible, rápida y pensada para todos.",
-        "technologies": "React, JavaScript, TailwindCSS, REST APIs",
-        "longDescription": "Diseñé y desarrollé Hearinit desde cero, definiendo la arquitectura fullstack e integrando componentes dinámicos con React y JavaScript. Implementé un buscador por ubicación y especialidad, área de recursos y comparador de productos. El enfoque principal fue la estabilidad, el rendimiento y la accesibilidad para un público mayor con poca experiencia digital.",
+        "slug": "pidemelo",
+        "title": "Pídemelo",
+        "kind": "Tablón de feedback · open source",
+        "year": "2026",
+        "description": "El tablón de anuncios de toda la vida, pero en fino. Tus usuarios piden, votan, y tú dejas de adivinar qué narices quieren.",
+        "longDescription": "Pídemelo nació como SaaS y acabó siendo open source y gratis para todo el mundo: sin cuotas, sin límites y sostenido por la comunidad. Creas un tablón en un minuto, lo compartes por un enlace (o lo embebes en tu web con un widget) y tus usuarios dejan ideas y votan sin pasar por registros eternos. Tú decides qué se hace y qué va al limbo, porque los votos aconsejan pero no mandan. Lo construí en solitario de principio a fin: Next.js, Drizzle, Clerk y mucho rate limiting para que no te lo llenen de spam.",
         "features": [
-          "Buscador por ubicación y especialidad",
-          "Comparador de productos",
-          "Área de recursos informativos",
-          "Rendimiento impecable: FCP 0.7s, CLS 0.003",
-          "CMS para que el cliente gestione contenido"
+          "Tablón listo en 1 minuto y compartible por enlace",
+          "Widget embebible en cualquier web",
+          "Votos sin registros pesados",
+          "Panel de moderación con «limbo» para las ideas regulares",
+          "Open source, gratis y sin límites"
         ],
-        "metrics": ["FCP: 0.7s", "LCP: 1.2s", "CLS: 0.003", "Cliente satisfecho y repitiendo"],
-        "liveUrl": "https://hearinit.com",
-        "githubUrl": "",
-        "metricUrl": "https://pagespeed.web.dev/analysis/https-hearinit-com/ysrvdeph6p?form_factor=desktop"
+        "facts": [
+          "Antes era SaaS, ahora es gratis",
+          "100% hecho en solitario",
+          "El limbo existe y funciona"
+        ],
+        "stack": [
+          "Next.js",
+          "Drizzle ORM",
+          "Clerk",
+          "Tailwind",
+          "shadcn/ui"
+        ],
+        "links": [
+          {
+            "label": "Probar Pídemelo",
+            "url": "https://pidemelo.app"
+          },
+          {
+            "label": "Código",
+            "url": "https://github.com/gontzi/pidemelo"
+          }
+        ]
       }
     ]
   },
   "experience": {
-    "title": "Experiencia",
+    "eyebrow": "Experiencia",
+    "description": "La versión oficial. Sin «apasionado» ni «proactivo», que eso ya lo pone todo el mundo.",
     "positions": [
       {
         "title": "Desarrollador y Diseñador Web",
         "company": "Hearinit",
         "period": "Feb 2025 — Dic 2025",
-        "description": "Diseño y desarrollo completo de la plataforma desde cero. Definición de la arquitectura fullstack con React y JavaScript para componentes dinámicos e interactivos. Implementación de buscador por ubicación, comparador de productos y área de recursos. Enfoque en estabilidad, rendimiento y mantenibilidad del sistema.",
-        "technologies": "React, JavaScript, TailwindCSS, REST APIs, SEO Técnico"
+        "description": "Me dieron una plataforma por hacer y libertad creativa, que es peligrosísimo. Arquitectura fullstack desde cero, buscador por ubicación y especialidad, comparador de productos y todo pensado para gente mayor con poca paciencia digital. Resultado: FCP de 0,7 s y un cliente que repite.",
+        "technologies": "React · JavaScript · Tailwind · REST · SEO técnico"
       },
       {
         "title": "Desarrollador de Aplicaciones",
         "company": "Moddo",
         "period": "Nov 2024 — Feb 2025",
-        "description": "Mejora y mantenimiento de una aplicación corporativa de gestión de almacenes. Trabajo sobre código legacy realizando ajustes funcionales e incrementales. Adaptación de la aplicación a distintos flujos de uso y dispositivos.",
-        "technologies": "C#, .NET Maui, Blazor"
+        "description": "Una app corporativa de gestión de almacenes con su buen código legacy. Ajustes funcionales, mejoras incrementales y adaptarla a distintos dispositivos sin que se cayera ninguna estantería.",
+        "technologies": "C# · .NET MAUI · Blazor"
       },
       {
         "title": "Desarrollador de Sistemas",
         "company": "Accenture",
         "period": "Mar 2023 — Jun 2024",
-        "description": "Mantenimiento, optimización y migración lógica de aplicaciones corporativas con patrones de diseño orientados a objetos. Desarrollo de scripts para automatizar procesos internos y estandarizar operaciones. Trabajo en equipos multidisciplinares bajo metodología Scrum en entorno corporativo.",
-        "technologies": "Java, Spring Boot, SQL, POO, Python"
+        "description": "Mi etapa con corbata. Mantenimiento, optimización y migración de aplicaciones corporativas con Java y patrones de diseño, scripts para automatizar lo aburrido y Scrum, mucho Scrum.",
+        "technologies": "Java · Spring Boot · SQL · POO · Python"
       }
-    ]
-  },
-  "philosophy": {
-    "title": "Cómo trabajo",
-    "values": [
-      {
-        "title": "Claridad",
-        "tagline": "Sin rodeos.",
-        "description": "Código limpio que cualquiera puede entender. Comunicación directa con el cliente, sin jerga. Si no se puede explicar simple, es que no está bien pensado."
-      },
-      {
-        "title": "Eficiencia",
-        "tagline": "Hacer más con menos.",
-        "description": "Automatizar lo repetitivo, simplificar lo complejo. Busco soluciones que sean rápidas, escalables y que no den guerra a largo plazo."
-      },
-      {
-        "title": "Diseño con propósito",
-        "tagline": "Bonito, pero con sentido.",
-        "description": "Cada decisión visual tiene un porqué. El diseño no es decoración, es cómo se siente al usarlo. Me gusta que las cosas tengan coherencia y fluidez."
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Testimonios",
-    "items": [
-      {
-        "text": "Tanto Gonzalo como su compañero han resuelto el proyecto aportando gran creatividad y dándole un toque profesional y manejable a nuestra web. Les dimos libertad creativa y han cumplido altamente nuestras expectativas. Son super eficaces sacando todo en tiempo y orden. Nos ha encantado su modus operandi, dándonos feedback continuo y matizando aquellas cosas que queríamos cambiar. Recomiendo su servicio, tienen futuro en lo que hacen. Contaremos con ellos para futuros trabajos.",
-        "author": "Daniel",
-        "role": "CEO",
-        "project": "Hearinit"
-      }
-    ]
-  },
-  "cta": {
-    "title": "Construyo productos, no solo interfaces",
-    "description": "Full-stack con visión de producto. Código limpio, decisiones con criterio y cero egos.",
-    "buttonLabel": "Explorar GitHub"
+    ],
+    "quote": {
+      "text": "Son súper eficaces sacando todo en tiempo y orden.",
+      "author": "Daniel, CEO de Hearinit"
+    }
   },
   "contact": {
-    "title": "Contacto",
-    "message": "Si buscas a alguien que resuelva problemas desde el día uno, hablemos.",
-    "linkedinLabel": "Mi LinkedIn",
-    "linkedinSub": "Perfil completo y recomendaciones",
-    "emailLabel": "Email",
-    "githubLabel": "GitHub",
-    "githubSub": "Código abierto y proyectos",
-    "maltLabel": "Malt",
-    "maltSub": "Perfil freelance",
-    "footer": "Entre líneas de código, sigue habiendo humanidad."
+    "eyebrow": "Contacto",
+    "message": "Escríbeme. Respondo rápido, no muerdo y casi nunca mando audios de cinco minutos.",
+    "copyLabel": "Copiar email",
+    "copiedLabel": "¡Copiado! Ya no tienes excusa",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "sub": "La versión con corbata",
+        "key": "linkedin"
+      },
+      {
+        "label": "GitHub",
+        "sub": "Donde vive el código",
+        "key": "github"
+      },
+      {
+        "label": "itch.io",
+        "sub": "Donde viven los juegos",
+        "key": "itch"
+      },
+      {
+        "label": "Malt",
+        "sub": "Si vienes en plan freelance",
+        "key": "malt"
+      }
+    ],
+    "footer": "Hecho a mano en Getxo, con Colacao y algún que otro console.log."
+  },
+  "notFound": {
+    "title": "Aquí no hay nada que ver",
+    "message": "Esta página no existe. O nunca existió, o se la ha llevado la gata de Té y Tinta.",
+    "button": "Volver al inicio"
   }
 }

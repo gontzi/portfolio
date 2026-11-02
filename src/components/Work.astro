@@ -1,104 +1,63 @@
 ---
 import portfolioData from "../data/portfolio.json";
 const { work } = portfolioData;
-const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 ---
 
-<section id="work" class="section section-alt">
+<section id="work" class="section">
   <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-head-dot"></span>
-      <span class="section-head-label">{work.title}</span>
-      <span class="section-head-scribble">
-        <svg viewBox="0 0 160 10"><use href="#scribble"/></svg>
-      </span>
-    </div>
-    <p class="work-intro fade-in">{work.description}</p>
-    <div class="work-grid">
-      {work.projects.map(p => (
-        <a href={`/work/${slug(p.title)}`} class="work-card fade-in">
-          <div class="work-card-accent"></div>
-          <div class="work-card-body">
-            <div class="work-card-head">
-              <h3 class="work-card-title">{p.title}</h3>
-              <span class="work-card-year">{p.year}</span>
-            </div>
-            <p class="work-card-desc">{p.description}</p>
-            <span class="work-card-more">
-              Ver proyecto
-              <svg class="work-arrow" width="14" height="10" viewBox="0 0 14 10" fill="none">
-                <path d="M1 5h10M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+    <header class="section-head fade-in">
+      <div>
+        <p class="label">{work.eyebrow}</p>
+        <h2 class="section-title">Cosas que he hecho porque <em>nadie me lo impidió</em></h2>
+      </div>
+      <p class="section-desc">{work.description}</p>
+    </header>
+
+    <ol class="projects">
+      {work.projects.map((p, i) => (
+        <li class="project fade-in">
+          <span class="project-num label">0{i + 1}</span>
+          <div class="project-main">
+            <h3 class="project-title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
+            <p class="project-desc">{p.description}</p>
           </div>
-        </a>
+          <div class="project-side">
+            <p class="label">{p.kind} · {p.year}</p>
+            <p class="project-stack">{p.stack.join(" · ")}</p>
+            <div class="project-links">
+              <a href={p.links[0].url} target="_blank" rel="noopener noreferrer" class="link">{p.links[0].label} ↗</a>
+              <a href={`/work/${p.slug}`} class="link">La ficha →</a>
+            </div>
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  .work-intro { font-size: 1rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 50ch; line-height: 1.6; }
+  .projects { list-style: none; }
 
-  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-
-  .work-card {
-    display: flex; flex-direction: column;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-    text-decoration: none; color: inherit;
-    box-shadow: var(--shadow-sm);
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: hidden;
+  .project {
+    display: grid; grid-template-columns: 3rem minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1.5rem 2rem; align-items: start;
+    padding: clamp(2rem, 4vw, 3rem) 0;
+    border-bottom: 1px solid var(--line);
   }
+  .project-num { padding-top: 0.9rem; }
 
-  .work-card:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-3px);
-  }
+  .project-title { font-size: clamp(3rem, 7vw, 6rem); margin-bottom: 0.75rem; }
+  .project-title a { display: inline-block; transition: transform 0.35s var(--ease-out); }
+  .project-title a:hover { transform: translateX(10px); font-style: italic; }
 
-  .work-card-accent { height: 4px; background: var(--accent); flex-shrink: 0; }
+  .project-desc { max-width: 46ch; color: var(--ink-soft); }
 
-  .work-card-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+  .project-side { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.9rem; }
+  .project-stack { font-size: 0.9rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
 
-  .work-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 0.65rem;
-  }
-
-  .work-card-title { font-size: 1.3rem; font-weight: 700; transition: color 0.3s ease; }
-  .work-card:hover .work-card-title { color: var(--accent); }
-
-  .work-card-year { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
-
-  .work-card-desc {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    flex: 1;
-    margin-bottom: 1rem;
-  }
-
-  .work-card-more {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .work-arrow { transition: transform 0.25s ease; }
-  .work-card:hover .work-arrow { transform: translateX(4px); }
-
-  @media (max-width: 768px) {
-    .work-grid { grid-template-columns: 1fr; }
-    .work-card-body { padding: 1.25rem; }
-    .work-card-title { font-size: 1.1rem; }
+  @media (max-width: 860px) {
+    .project { grid-template-columns: 2rem minmax(0, 1fr); }
+    .project-side { grid-column: 2; padding-top: 0; }
   }
 </style>

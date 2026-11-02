@@ -3,103 +3,49 @@ import portfolioData from "../data/portfolio.json";
 const { experience } = portfolioData;
 ---
 
-<section id="experience" class="section">
+<section id="experience" class="section exp">
   <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-head-dot"></span>
-      <span class="section-head-label">{experience.title}</span>
-      <span class="section-head-scribble">
-        <svg viewBox="0 0 160 10"><use href="#scribble"/></svg>
-      </span>
-    </div>
-    <div class="exp-list">
+    <header class="section-head fade-in">
+      <div>
+        <p class="label">{experience.eyebrow}</p>
+        <h2 class="section-title">Sitios donde me han <em>pagado</em> por programar</h2>
+      </div>
+      <p class="section-desc">{experience.description}</p>
+    </header>
+
+    <ol class="jobs">
       {experience.positions.map(p => (
-        <div class="exp-card fade-in">
-          <div class="exp-side"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">{p.title}</h3>
-                <span class="exp-company">{p.company}</span>
-              </div>
-              <span class="exp-badge">{p.period}</span>
-            </div>
-            <p class="exp-desc">{p.description}</p>
-            <div class="exp-tech">{p.technologies}</div>
+        <li class="job fade-in">
+          <p class="label job-period">{p.period}</p>
+          <div>
+            <h3 class="job-title">{p.title} <em>en</em> {p.company}</h3>
+            <p class="job-desc">{p.description}</p>
+            <p class="label">{p.technologies}</p>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
+
+    <blockquote class="quote fade-in">
+      <p>«{experience.quote.text}»</p>
+      <cite class="label">— {experience.quote.author}</cite>
+    </blockquote>
   </div>
 </section>
 
 <style>
-  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .jobs { list-style: none; }
+  .job { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.75rem 2rem; padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
+  .job-period { padding-top: 0.4rem; }
+  .job-title { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.05; margin-bottom: 0.75rem; }
+  .job-title em { color: var(--ink-soft); }
+  .job-desc { max-width: 62ch; margin-bottom: 0.75rem; }
 
-  .exp-card {
-    display: flex;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--bg-card);
-    box-shadow: var(--shadow-sm);
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  .quote { margin-top: clamp(4rem, 8vw, 6rem); text-align: center; }
+  .quote p { font-family: var(--font-serif); font-style: italic; font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1.05; max-width: 20ch; margin: 0 auto 1rem; }
+  .quote cite { font-style: normal; }
 
-  .exp-card:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-md), 0 0 0 1px var(--accent);
-  }
-
-  .exp-side {
-    width: 4px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .exp-body { padding: 1.75rem 2rem; flex: 1; }
-
-  .exp-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .exp-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.1rem; }
-  .exp-company { font-size: 0.85rem; font-weight: 500; color: var(--accent); }
-
-  .exp-badge {
-    padding: 0.25rem 0.75rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-radius: 6px;
-    white-space: nowrap;
-    font-family: var(--font-body);
-  }
-
-  .exp-desc {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    line-height: 1.65;
-    margin-bottom: 0.75rem;
-    max-width: 58ch;
-  }
-
-  .exp-tech {
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    opacity: 0.55;
-    letter-spacing: 0.02em;
-  }
-
-  @media (max-width: 768px) {
-    .exp-head { flex-direction: column; gap: 0.5rem; }
-    .exp-body { padding: 1.25rem; }
-    .exp-title { font-size: 1.1rem; }
+  @media (max-width: 640px) {
+    .job { grid-template-columns: 1fr; }
   }
 </style>

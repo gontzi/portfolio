@@ -1,115 +1,65 @@
 ---
 import portfolioData from "../data/portfolio.json";
 const { contact, personal } = portfolioData;
+const social = personal.social as Record<string, string>;
 ---
 
-<section id="contact" class="section">
+<section id="contact" class="section contact">
   <div class="container">
-    <div class="section-head fade-in">
-      <span class="section-head-dot"></span>
-      <span class="section-head-label">{contact.title}</span>
-      <span class="section-head-scribble">
-        <svg viewBox="0 0 160 10"><use href="#scribble"/></svg>
-      </span>
-    </div>
+    <p class="label fade-in">{contact.eyebrow}</p>
+    <h2 class="contact-title fade-in">¿Tienes un proyecto, un puesto o una idea <em>rarísima</em>?</h2>
     <p class="contact-message fade-in">{contact.message}</p>
-    <div class="contact-row fade-in">
-      <a href={personal.social.linkedin} target="_blank" class="contact-item">
-        <span class="contact-char">L</span>
-        <span class="contact-name">{contact.linkedinLabel}</span>
-        <span class="contact-detail">{contact.linkedinSub}</span>
-        <span class="contact-hint">↗</span>
-      </a>
-      <a href={`mailto:${personal.email}`} class="contact-item">
-        <span class="contact-char">@</span>
-        <span class="contact-name">{contact.emailLabel}</span>
-        <span class="contact-detail">{personal.email}</span>
-      </a>
-      <a href={personal.social.github} target="_blank" class="contact-item">
-        <span class="contact-char">G</span>
-        <span class="contact-name">{contact.githubLabel}</span>
-        <span class="contact-detail">{contact.githubSub}</span>
-        <span class="contact-hint">↗</span>
-      </a>
-      <a href={personal.social.malt} target="_blank" class="contact-item">
-        <span class="contact-char">M</span>
-        <span class="contact-name">{contact.maltLabel}</span>
-        <span class="contact-detail">{contact.maltSub}</span>
-        <span class="contact-hint">↗</span>
-      </a>
+
+    <div class="contact-mail fade-in">
+      <a href={`mailto:${personal.email}`} class="contact-email">{personal.email}</a>
+      <button type="button" class="pill pill-ghost" data-copy={personal.email} data-done={contact.copiedLabel}>
+        <span data-label>{contact.copyLabel}</span>
+      </button>
     </div>
+
+    <ul class="contact-links fade-in">
+      {contact.links.map(l => (
+        <li>
+          <a href={social[l.key]} target="_blank" rel="noopener noreferrer" class="link">{l.label} ↗</a>
+          <span class="label">{l.sub}</span>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .contact-message { font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); max-width: 50ch; margin-bottom: 2.5rem; }
+  .contact { border-top: 1px solid var(--ink); }
+  .contact .label:first-child { margin-bottom: 1.25rem; }
+  .contact-title { font-size: clamp(3rem, 8vw, 7rem); max-width: 14ch; margin-bottom: 1.5rem; }
+  .contact-message { font-size: 1.15rem; max-width: 42ch; color: var(--ink-soft); margin-bottom: 3rem; }
 
-  .contact-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-bottom: 4rem; }
+  .contact-email { font-family: var(--font-serif); font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.1; border-bottom: 1px solid var(--ink); overflow-wrap: anywhere; transition: color 0.2s, border-color 0.2s; }
+  .contact-email:hover { color: var(--white); border-color: var(--white); }
 
-  .contact-item {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem 1.25rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    color: inherit;
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-card);
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  .contact-links { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 2rem; }
+  .contact-links li { display: flex; flex-direction: column; gap: 0.2rem; }
+  .contact-links .link { font-size: 1.1rem; align-self: flex-start; }
 
-  .contact-item:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-2px);
-  }
-
-  .contact-char {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .contact-item:hover .contact-char { transform: translateY(-3px); }
-
-  .contact-name {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-top: 0.75rem;
-    transition: color 0.3s ease;
-  }
-
-  .contact-item:hover .contact-name { color: var(--accent); }
-
-  .contact-detail {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    margin-top: 0.15rem;
-    line-height: 1.3;
-  }
-
-  .contact-hint {
-    position: absolute;
-    top: 0.85rem;
-    right: 1rem;
-    font-size: 0.85rem;
-    color: var(--accent);
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: all 0.3s ease;
-  }
-
-  .contact-item:hover .contact-hint { opacity: 1; transform: translateX(0); }
-
-  @media (max-width: 768px) {
-    .contact-row { grid-template-columns: repeat(2, 1fr); }
-    .contact-item { padding: 1.25rem 1rem 1rem; }
-    .contact-char { font-size: 2rem; }
-    .contact-hint { display: none; }
+  @media (max-width: 760px) {
+    .contact-links { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(btn => {
+    const label = btn.querySelector<HTMLElement>("[data-label]");
+    if (!label) return;
+    const original = label.textContent;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        label.textContent = btn.dataset.done ?? "";
+        setTimeout(() => { label.textContent = original; }, 2400);
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copy}`;
+      }
+    });
+  });
+</script>
