@@ -1,29 +1,24 @@
-# Astro + Tailwind CSS Starter Template
+# Portfolio · gontzi.dev
 
-Este es un template minimalista para proyectos con Astro y Tailwind CSS, configurado con modo oscuro por defecto. puedes ver el ejemplo [aquí](https://astro-template.azaldev.com)
+Mi portfolio personal: quién soy, en qué trabajo y cómo contactarme.
 
-## 🚀 Características
+**→ [gontzi.dev](https://gontzi.dev)**
 
-- ⚡️ Astro para un rendimiento óptimo
-- 🎨 Tailwind CSS para estilos rápidos y flexibles
-- 🌙 Modo oscuro por defecto
-- 📱 Diseño responsive
+## Qué hay dentro
 
-## 🛠️ Uso
+- **Inicio**: presentación, proyectos destacados (Té y Tinta, Bombo, Pídemelo), experiencia y contacto.
+- **Página de cada proyecto** en `/work/[slug]`.
+- **Info** (`/info`): enlaces y servicios.
+- Todo el contenido vive en [`src/data/portfolio.json`](src/data/portfolio.json), así que cambiar textos o proyectos no obliga a tocar componentes.
 
-1. Haz clic en "Use this template" para crear un nuevo repositorio con esta estructura.
-2. Clona tu nuevo repositorio.
-3. Navega al directorio del proyecto e instala las dependencias:
+## Stack
 
-   ```bash
-   npm install
+[Astro](https://astro.build) 5 · Tailwind CSS · sin frameworks de cliente.
 
-## Contributing
+## Desarrollo
 
-Si deseas contribuir a este proyecto, por favor sigue los siguientes pasos:
-
-1. Haz un fork del repositorio.
-2. Crea una nueva rama para tus cambios (`git checkout -b feature/nueva-funcionalidad`).
-3. Realiza los cambios necesarios y haz commits (`git commit -m 'Agrega nueva funcionalidad'`).
-4. Sube los cambios a tu rama (`git push origin feature/nueva-funcionalidad`).
-5. Crea un Pull Request en GitHub y describe los cambios que has hecho.
+```bash
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # genera dist/
+```
